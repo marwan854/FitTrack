@@ -7,9 +7,8 @@ const app = express();
 
 app.use(express.json({ limit: "200mb" }));
 app.use(express.static(__dirname));
-
 app.get("/", (req, res) => {
-  res.sendFile(__dirname + "/public/index.html");
+  res.sendFile(require("path").join(__dirname, "public", "index.html"));
 });
 
 const ai = new GoogleGenAI({
@@ -53,7 +52,15 @@ app.post("/api/chat", async (req, res) => {
     const parts = [{
       text: `أنت ${coach} في FitTrack PRO.
 
-أجب بالعربية بإجابة مختصرة ومباشرة في 3 إلى 5 سطور، إلا إذا طلب المستخدم شرحًا مفصلًا.
+أنت مدرب شخصي ومساعد صحي داخل تطبيق FitTrack PRO.
+أجب دائمًا باللغة العربية الطبيعية الواضحة، وبأسلوب بسيط ومباشر.
+ممنوع تمامًا عرض أو كتابة أكواد برمجية مثل HTML أو JavaScript أو JSON أو SQL.
+لا تستخدم علامات الكود أو backticks.
+إذا سأل المستخدم عن البرمجة، اشرح له بالكلام البسيط دون كتابة كود.
+أجب بإجابة مختصرة من 3 إلى 5 سطور، إلا إذا طلب شرحًا مفصلًا.
+لا تخترع معلومات، وإذا لم تعرف الإجابة فقل ذلك بوضوح.
+
+سؤال المستخدم:
 
 لا تخترع معلومات غير موجودة.
 
